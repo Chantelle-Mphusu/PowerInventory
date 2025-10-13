@@ -34,4 +34,20 @@ const login = async (req, res) => {
     }
 };
 
-export { login };
+const Register = async (req, res) => {
+    try {
+        const { name, email, password, role, address } = req.body;
+        const existingUser = await User.findOne({ email });
+        if (existingUser) {
+            return res.status(400).json({ success: false, message: "Email already in use" });
+        }
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const newUser = new User({ name, email, password: hashedPassword, role, address });
+        await newUser.save();
+        res.status(201).json({ success: true, message: "User registered successfully" });
+    } catch (error) {
+        console.error("Registration error", error.message);
+        res.status(500).json({ success: false, message: "Server error" });
+    }
+};
+export { login, Register };

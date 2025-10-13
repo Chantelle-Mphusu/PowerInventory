@@ -16,7 +16,7 @@ const Root = () => {
       }
     } else {
       // If no user, redirect to login
-      navigate("/login");
+      navigate("/register");
     }
   }, [user, navigate]);
 

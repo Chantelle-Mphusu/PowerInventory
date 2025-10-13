@@ -3,6 +3,7 @@ import Login from './pages/Login'
 import Root from './utils/Root'
 import './App.css'
 import ProtectedRoutes from './utils/ProtectedRoutes.jsx'
+import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Categories from './components/Categories.jsx'
 import Suppliers from './components/Suppliers.jsx'
@@ -14,6 +15,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<Root/>} />
+        <Route path="/register" element={<Register/>} />
         <Route path="/admin-dashboard" element={
           <ProtectedRoutes requiredRole={["admin"]}>
           <Dashboard/>
