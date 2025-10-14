@@ -131,7 +131,7 @@ const Register = () => {
               type="submit"
               className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
             >
-              {loading ? 'Logging in...' : 'Login'}
+              {loading ? 'Registering...' : 'Register'}
             </button>
             {/* Login link */}
             <p className="mt-2 text-center text-m text-blue-600">

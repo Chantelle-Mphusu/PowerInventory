@@ -6,9 +6,10 @@ import { AddProduct, getAllProducts, deleteProduct, updateProduct } from '../con
 
 const router = express.Router();
 
-router.post('/add', authMiddleware, AddProduct);
-router.get('/all', authMiddleware, getAllProducts);
-router.delete('/:id', authMiddleware, deleteProduct);
-router.put('/:id', authMiddleware,updateProduct);
+router.post('/add', authMiddleware, AddProduct);               // POST  /api/products/add
+router.get('/all', authMiddleware, getAllProducts);            // GET   /api/products/all
+router.put('/update/:id', authMiddleware, updateProduct);      // PUT   /api/products/update/:id
+router.delete('/delete/:id', authMiddleware, deleteProduct);   // DELETE /api/products/delete/:id
+
 
 export default router;

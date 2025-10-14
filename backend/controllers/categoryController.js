@@ -1,13 +1,13 @@
-import Category from '../Models/Category.js';
+import Category from '../models/Category.js';
 
 
 const addCategory = async (req, res) => {
     try{
-        const {categoryName, categoryDescription} = req.body;
+        const {name, categoryDescription} = req.body;
        
 
         const existingCategory = await Category.findOne({
-            name: categoryName
+            name
         }); 
         if(existingCategory){
             return res.status(400).json({message: "Category already exists"});
@@ -15,7 +15,7 @@ const addCategory = async (req, res) => {
 
         //Create new category
         const newCategory = new Category({
-            categoryName,
+            name,
            categoryDescription,   
             
         });
@@ -41,7 +41,7 @@ const getCategories = async (req, res) => {
 const updateCategory = async (req, res) => {
     try {
         const { id } = req.params;
-        const { categoryName, categoryDescription } = req.body; 
+        const { name, categoryDescription } = req.body; 
         const category = await Category.findById(id);
 
         if (!category) {
@@ -50,7 +50,7 @@ const updateCategory = async (req, res) => {
 
        await Category.findByIdAndUpdate(
     id,
-    { categoryName, categoryDescription },
+    { name, categoryDescription },
     { new: true }
 );
 

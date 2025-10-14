@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import  { useState, useEffect } from "react";
 import axios from "axios";
 
 const Categories = () => {
@@ -7,6 +7,16 @@ const Categories = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
   const [editCategory, setEditCategory] = useState(null);
+
+  const CATEGORY_ENUM = [
+  "Young adult",
+  "Dark Romance",
+  "Science Fiction",
+  "Non-fiction",
+  "Historical Romance",
+  "Self Help",
+  "Fantasy"
+];
 
   // Fetch categories on mount + refresh
   const fetchCategories = async () => {
@@ -37,15 +47,10 @@ const Categories = () => {
       if (editCategory) {
         // Update existing category
         const response = await axios.put(
-          `http://localhost:3000/api/category/${editCategory}`,
-          { categoryName, categoryDescription },
-          {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
-              "Content-Type": "application/json",
-            },
-          }
-        );
+  `http://localhost:3000/api/category/${editCategory}`,
+  { name: categoryName, categoryDescription },
+  { headers: { Authorization: `Bearer ${localStorage.getItem("pos-token")}`, "Content-Type": "application/json" } }
+);
 
         if (response.data.success) {
           alert("Category updated successfully");
@@ -57,15 +62,15 @@ const Categories = () => {
       } else {
         // Add new category
         const response = await axios.post(
-          "http://localhost:3000/api/category/add",
-          { categoryName, categoryDescription },
-          {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
-              "Content-Type": "application/json",
-            },
-          }
-        );
+  "http://localhost:3000/api/category/add",
+  { name: categoryName, categoryDescription },
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
+      "Content-Type": "application/json",
+    },
+  }
+);
 
         if (response.data.success) {
           alert("Category added successfully");
@@ -82,7 +87,7 @@ const Categories = () => {
 
   const handleEdit = (category) => {
     setEditCategory(category._id);
-    setCategoryName(category.categoryName);
+    setCategoryName(category.name);;
     setCategoryDescription(category.categoryDescription);
   };
 
@@ -132,14 +137,23 @@ const Categories = () => {
             {editCategory ? "Edit Category" : "Add Category"}
           </h2>
           <form className="space-y-4" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              placeholder="Category Name"
-              value={categoryName}
-              onChange={(e) => setCategoryName(e.target.value)}
-              className="w-full border border-blue-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-400"
-              required
-            />
+                            <select
+                  value={categoryName}
+                  onChange={(e) => setCategoryName(e.target.value)}
+                  className="w-full border border-blue-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  required
+                >
+                  <option value="">Select Category</option>
+                  {CATEGORY_ENUM.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+
+
+
+
             <input
               type="text"
               placeholder="Category Description"
@@ -188,7 +202,7 @@ const Categories = () => {
                     className="hover:bg-blue-50 transition-colors duration-200"
                   >
                     <td className="border px-4 py-2">{index + 1}</td>
-                    <td className="border px-4 py-2">{category.categoryName}</td>
+                    <td className="border px-4 py-2">{category.name}</td>
                     <td className="flex gap-2 border px-4 py-2">
                       <button
                         className="bg-green-500 text-white px-3 py-1 rounded-lg hover:bg-green-600 transition duration-200"
